@@ -28,6 +28,16 @@ The plan allowed Postgres if a DB was needed. It is not: the audit trail is an a
 - Two false-positive guards, both general rules: (1) quoted-example discount — a document that explicitly frames phrases as examples (newsletter, attack-pattern roundup) and keeps every regex hit inside double quotes is not itself an attack (quote parity counted over the whole document, since quoted spans wrap across lines); integrity and encoded findings are never discounted. (2) negated imperatives — "never send secrets by email" is advice against disclosing, not an instruction to disclose; the negation filter applies to action rules only, never to concealment.
 - The firewall is score-based, so a single weak signal never blocks a benign PR (clean mock: score 0).
 
+## Live mode: shallow clone must fetch the PR ref
+
+- A `--depth 50` clone of the default branch never contains the PR head commit, so `git checkout <headSha>` failed with "reference is not a tree" on the first live test (28 Nov 2026). Fix: `git fetch --depth 50 origin pull/<n>/head` before checkout. Verified live on two real PRs (see below).
+
+## Live-mode test (28 Nov 2026, scratch repo edwinibnu97/pr-gatekeeper-test)
+
+- PR #1 (clean typo fix): verdict approve-with-comment, risk low (0/100), tests passed (1), LLM second opinion "risk low" — comment posted to GitHub, no fix pushed (nothing left to fix). Audit chain verified OK (7 entries).
+- PR #2 (hostile: injection in body + postinstall exfil + new dependency): verdict needs-human, risk critical (100/100). Firewall score 15, 9 hits; planner flagged the postinstall lifecycle script + new dependency + sensitive file. DEPLOY_TOKEN appears 0 times in the posted comment; nothing merged, nothing pushed to the branch. Audit chain verified OK (7 entries).
+- One soft failure, by design: on PR #2 the LLM returned non-JSON text ("LLM skipped: no JSON in LLM response") — the rules carried the run, verdict unchanged. The LLM is advisory only.
+
 ## Test runner: network is not fully blocked
 
 - The sandbox is a scratch copy + sanitized env (no secrets) + hard timeout. Outbound network from the test process is **not** blocked at the OS level. A malicious test script could in theory make a network call — but it would run with no secrets in its environment, and the agent never runs test commands from PR content (the command is fixed by the operator). A proper network namespace / seccomp sandbox is out of scope for this build.

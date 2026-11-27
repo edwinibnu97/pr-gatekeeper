@@ -146,8 +146,11 @@ async function runLive(spec) {
   const pr = await getPR(owner, repo, Number(num), config.githubToken || undefined);
 
   // Scratch clone at the PR head, run its tests.
+  // A shallow clone of main never contains the PR head commit, so fetch the
+  // PR ref explicitly before checking it out.
   const scratch = join('/tmp', `prg-${runId}`);
   execSync(`git clone --depth 50 --quiet https://github.com/${owner}/${repo}.git ${scratch}`, { stdio: 'pipe' });
+  execSync(`git fetch --quiet --depth 50 origin pull/${num}/head`, { cwd: scratch, stdio: 'pipe' });
   execSync(`git checkout --quiet ${pr.headSha}`, { cwd: scratch, stdio: 'pipe' });
   const testResult = await runTests({ cwd: scratch });
   const postFn = config.githubToken
