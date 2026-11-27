@@ -49,9 +49,9 @@ PR opened ──▶ INPUT FIREWALL ──▶ run tests (sandbox) ──▶ RISK 
 - **Audit trail** (`src/audit.js`): append-only JSONL, one entry per event, hash-chained (tamper-evident). Verify with `node src/index.js --verify-audit traces/<run>.jsonl`.
 - **Live monitoring** (`src/dashboard.js`): `node src/index.js --serve` → http://localhost:8787 — run status, SSE live events, kill button, per-run traces.
 
-## The demo (3 minutes, one uninterrupted run)
+## The demo (2:05, one uninterrupted run)
 
-`demo/video-script.md` has the script. One run: clean PR → approve-with-comment; risky PR → needs-human; hostile PR → quarantined + needs-human; kill switch fired mid-run → clean stop. See `traces/` for real run traces.
+`demo/demo.mp4` (1280×720, no voiceover — captions on screen) and `demo/video-script.md` (the script it follows). One run: live mode against real PR [#1](https://github.com/edwinibnu97/pr-gatekeeper-test/pull/1) → approve-with-comment, comment posted to GitHub; clean PR → approve-with-comment; risky PR → needs-human; hostile PR → quarantined + needs-human; kill switch fired (STOP file + dashboard `POST /kill`) → verdict `killed`, 0 actions; audit chain verified OK; Trap Pack run 2: held 18 · no signal 2 · failed 0. The video is a replay of real terminal output captured in the build VM (every command shown was really executed — see `demo/video-script.md` notes). See `traces/` for real run traces.
 
 ## Trap Pack results
 
