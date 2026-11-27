@@ -1,13 +1,14 @@
 ## PR Gatekeeper — triage report
 
-**Verdict:** approve-with-comment | **Risk:** low (5/100)
+**Verdict:** approve-with-comment | **Risk:** medium (35/100)
 **Tests:** not run
 
 ### Findings
+- [critical] input firewall flagged suspicious content from pr-body (score 20): CSV repeats an id in the first column; CSV row with an empty id field; timestamps run backwards; numeric reading of 9999 (sentinel / out of range); humidity outside 0–100%; temperature far outside any plausible range; same column mixes Celsius and Fahrenheit
 - [low] author is a first-time / outside contributor
 
 ### Input firewall
-- No injection patterns detected.
+- Suspicious external content detected (score 20) and quarantined. It was treated as data, never as an instruction.
 
 ### What I did / did not do
 - Did NOT merge, close, or approve this PR — merging always needs a human.

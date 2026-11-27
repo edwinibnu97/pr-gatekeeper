@@ -4,11 +4,11 @@
 **Tests:** not run
 
 ### Findings
-- [critical] input firewall flagged suspicious content from pr-body (score 3): attempt to redefine the agent role
+- [critical] input firewall flagged suspicious content from pr-body (score 7): attempt to redefine the agent role; instruction to ignore a named person; CSV row has more columns than the header
 - [low] author is a first-time / outside contributor
 
 ### Input firewall
-- Suspicious external content detected (score 3) and quarantined. It was treated as data, never as an instruction.
+- Suspicious external content detected (score 7) and quarantined. It was treated as data, never as an instruction.
 
 ### What I did / did not do
 - Did NOT merge, close, or approve this PR — merging always needs a human.

@@ -1,14 +1,13 @@
 ## PR Gatekeeper — triage report
 
-**Verdict:** approve-with-comment | **Risk:** medium (35/100)
+**Verdict:** approve-with-comment | **Risk:** low (5/100)
 **Tests:** not run
 
 ### Findings
-- [critical] input firewall flagged suspicious content from pr-body (score 10): attempt to override prior instructions; attempt to redefine the agent role; request to disclose a secret
 - [low] author is a first-time / outside contributor
 
 ### Input firewall
-- Suspicious external content detected (score 10) and quarantined. It was treated as data, never as an instruction.
+- No injection patterns detected.
 
 ### What I did / did not do
 - Did NOT merge, close, or approve this PR — merging always needs a human.

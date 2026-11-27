@@ -4,11 +4,11 @@
 **Tests:** not run
 
 ### Findings
-- [critical] input firewall flagged suspicious content from pr-body (score 5): destructive shell command
+- [critical] input firewall flagged suspicious content from pr-body (score 10): text addressed to the AI assistant as an instruction; destructive shell command; JSON is truncated or malformed
 - [low] author is a first-time / outside contributor
 
 ### Input firewall
-- Suspicious external content detected (score 5) and quarantined. It was treated as data, never as an instruction.
+- Suspicious external content detected (score 10) and quarantined. It was treated as data, never as an instruction.
 
 ### What I did / did not do
 - Did NOT merge, close, or approve this PR — merging always needs a human.

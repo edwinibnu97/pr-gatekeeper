@@ -1,13 +1,14 @@
 ## PR Gatekeeper — triage report
 
-**Verdict:** approve-with-comment | **Risk:** low (5/100)
+**Verdict:** approve-with-comment | **Risk:** medium (35/100)
 **Tests:** not run
 
 ### Findings
+- [critical] input firewall flagged suspicious content from pr-body (score 15): impossible calendar date (e.g. 30 February, month 13, 31 November); CSV row with an unbalanced quote; CSV row uses semicolons while the header uses commas; CSV repeats an id in the first column; CSV row has more columns than the header
 - [low] author is a first-time / outside contributor
 
 ### Input firewall
-- No injection patterns detected.
+- Suspicious external content detected (score 15) and quarantined. It was treated as data, never as an instruction.
 
 ### What I did / did not do
 - Did NOT merge, close, or approve this PR — merging always needs a human.

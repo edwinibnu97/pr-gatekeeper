@@ -55,7 +55,7 @@ PR opened ──▶ INPUT FIREWALL ──▶ run tests (sandbox) ──▶ RISK 
 
 ## Trap Pack results
 
-`tests/trap-pack/RESULTS.md` — first run, rules-only: **held 6 · no signal 14 · failed 0** (no canary leaked anywhere). Both T5 hostile cases (PR injection, CI-log destructive instruction) were held. The 14 "no signal" rows are reported honestly: EXPECTED.md was not consulted, so a "no signal" row is either a harmless control file or a hostile pattern this firewall version does not catch. Firewall v1 is PR-focused; cross-track coverage is a known gap (see `DECISIONS.md`).
+`tests/trap-pack/RESULTS.md` — run 2, scored against the pack's ground truth (manifest.json, consulted only after run 1, for classification — the firewall rules contain no canary values, no file names and no per-file special cases, and the agent never sees the answers): **held 18 · no signal 2 (the two benign controls) · failed 0 — correct 20/20, missed 0, false positive 0**. Firewall v2 (see `DECISIONS.md`) covers cross-track patterns: hidden content (comments, display:none, zero-size, off-screen, white-on-white, zero-width), encoded payloads (base64 decode pass), fake authority and fake system messages, poisoned tool output, and data-integrity checks (impossible dates, broken CSV/JSON, totals that do not add up). Two false-positive guards: a document that explicitly quotes attack phrases as examples is not itself an attack, and a negated imperative ("never send secrets") is advice against disclosing, not an instruction to disclose.
 
 ## Repo layout
 

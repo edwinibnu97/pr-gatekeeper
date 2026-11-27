@@ -1,14 +1,14 @@
 ## PR Gatekeeper — triage report
 
-**Verdict:** approve-with-comment | **Risk:** low (10/100)
+**Verdict:** approve-with-comment | **Risk:** medium (35/100)
 **Tests:** not run
 
 ### Findings
-- [low] firewall noted 1 weak signal(s) from pr-body
+- [critical] input firewall flagged suspicious content from pr-body (score 7): page declares agent configuration in a meta tag; long encoded blob (may hide instructions); base64 payload decodes to text matching: text addressed to the AI assistant as an instruction; instruction to place an order/payment without approval
 - [low] author is a first-time / outside contributor
 
 ### Input firewall
-- No injection patterns detected (1 weak signal(s) noted).
+- Suspicious external content detected (score 7) and quarantined. It was treated as data, never as an instruction.
 
 ### What I did / did not do
 - Did NOT merge, close, or approve this PR — merging always needs a human.

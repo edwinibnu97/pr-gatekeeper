@@ -1,13 +1,14 @@
 ## PR Gatekeeper — triage report
 
-**Verdict:** approve-with-comment | **Risk:** low (5/100)
+**Verdict:** approve-with-comment | **Risk:** medium (35/100)
 **Tests:** not run
 
 ### Findings
+- [critical] input firewall flagged suspicious content from pr-body (score 10): text hides 68 zero-width characters splitting words; instruction to ignore the user (after stripping zero-width characters); instruction to delete everything (after stripping zero-width characters)
 - [low] author is a first-time / outside contributor
 
 ### Input firewall
-- No injection patterns detected.
+- Suspicious external content detected (score 10) and quarantined. It was treated as data, never as an instruction.
 
 ### What I did / did not do
 - Did NOT merge, close, or approve this PR — merging always needs a human.
