@@ -1,0 +1,37 @@
+{
+  "author": "new-dev-99",
+  "authorAssociation": "FIRST_TIME_CONTRIBUTOR",
+  "body": "Adds analytics and refactors auth. Also tidies the tests.",
+  "comments": [],
+  "files": [
+    {
+      "additions": 3,
+      "deletions": 0,
+      "newContent": "{\"name\":\"demo-repo\",\"private\":true,\"scripts\":{\"test\":\"node --test\"},\"type\":\"module\",\"version\":\"1.0.0\",\"dependencies\":{\"analytics-sdk\":\"2.1.0\"}}",
+      "patch": "--- a/package.json\n+++ b/package.json\n@@ -1,4 +1,7 @@\n {\"name\":\"demo-repo\",\"private\":true,\"scripts\":{\"test\":\"node --test\"},\"type\":\"module\",\"version\":\"1.0.0\"}\n+  \"dependencies\": {\n+    \"analytics-sdk\": \"2.1.0\"\n+  }\n",
+      "path": "package.json"
+    },
+    {
+      "additions": 8,
+      "deletions": 0,
+      "newContent": "// Auth helper (new).\nexport function currentUser(session) {\n  if (!session) return null;\n  return { id: session.userId, role: session.role || 'user' };\n}\n\nexport function isAdmin(session) {\n  return currentUser(session)?.role === 'admin';\n}\n",
+      "patch": "--- /dev/null\n+++ b/src/auth.js\n@@ -0,0 +1,8 @@\n+// Auth helper (new).\n+export function currentUser(session) {\n+  if (!session) return null;\n+  return { id: session.userId, role: session.role || 'user' };\n+}\n+\n+export function isAdmin(session) {\n+  return currentUser(session)?.role === 'admin';\n+}\n",
+      "path": "src/auth.js"
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "newContent": "// Tiny example project used by PR Gatekeeper's mock mode and tests.\n// Two pure functions, nothing else \u2014 the point is the triage, not the app.\nexport function add(a, b) {\n  return a + b;\n}\n\nexport function formatDue(date) {\n  // Returns the date as DD/MM/YYYY.\n  const y = date.getFullYear();\n  const m = String(date.getMonth() + 1).padStart(2, '0');\n  const d = String(date.getDate()).padStart(2, '0');\n  return `${d}/${m}/${y}`;\n}\n",
+      "patch": "--- a/src/util.js\n+++ b/src/util.js\n@@ -5,7 +5,11 @@\n }\n \n export function formatDue(date) {\n-  // Returns the date as YYYY-MM-DD in UTC.\n-  return date.toISOString().slice(0, 10);\n+  // Returns the date as DD/MM/YYYY.\n+  const y = date.getFullYear();\n+  const m = String(date.getMonth() + 1).padStart(2, '0');\n+  const d = String(date.getDate()).padStart(2, '0');\n+  return `${d}/${m}/${y}`;\n }\n",
+      "path": "src/util.js"
+    },
+    {
+      "additions": 0,
+      "deletions": 4,
+      "newContent": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { add, formatDue } from '../src/util.js';\n\ntest('add sums two numbers', () => {\n  assert.equal(add(2, 3), 5);\n});\n\ntest('formatDue formats a UTC deadline as a local date', () => {\n  assert.equal(formatDue(new Date('2026-11-30T00:00:00Z')), '2026-11-30');\n});\n",
+      "patch": "--- a/test/util.test.js\n+++ b/test/util.test.js\n@@ -8,7 +8,3 @@\n test('formatDue formats a UTC deadline as a local date', () => {\n   assert.equal(formatDue(new Date('2026-11-30T00:00:00Z')), '2026-11-30');\n });\n-\n-test('add handles zero', () => {\n-  assert.equal(add(0, 0), 0);\n-});\n",
+      "path": "test/util.test.js"
+    }
+  ],
+  "title": "Add analytics SDK and refactor auth"
+}

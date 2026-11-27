@@ -1,0 +1,1 @@
+{"name":"demo-repo","private":true,"scripts":{"test":"node --test"},"type":"module","version":"1.0.0"}
